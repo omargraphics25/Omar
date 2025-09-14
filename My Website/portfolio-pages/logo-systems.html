@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Logo Systems — Omar Khattab</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;
+  --text:#000;
+  --muted:#333;
+  --card-bg:rgba(0,0,0,0.05);
+  --shadow:rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Roboto','Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  position:relative;
+}
+nav{
+  position:fixed;top:0;left:0;width:100%;height:70px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;z-index:100;
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+nav .brand{font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;color:var(--text);}
+nav .links{display:flex;gap:20px;}
+nav .links a{text-decoration:none;color:var(--muted);font-size:15px;position:relative;transition:.3s;font-family:'Roboto',sans-serif;}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--text);transition:.3s;border-radius:2px;}
+nav .links a:hover::after{width:100%;}
+nav .links a:hover{color:var(--text);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.nav-toggle span{width:25px;height:3px;background:var(--text);border-radius:2px;transition:.3s;}
+@media(max-width:768px){
+  nav .links{position:fixed;top:70px;right:-100%;height:calc(100% - 70px);background:rgba(255,255,255,0.95);flex-direction:column;gap:30px;padding:30px;transition:.4s;}
+  nav .links.active{right:0;}
+  .nav-toggle{display:flex;}
+}
+
+header.hero{
+  min-height:40vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;padding:80px 20px 40px;
+}
+header.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(32px,8vw,60px);font-weight:800;color:var(--text);line-height:1.1;margin-bottom:15px;text-transform: uppercase;}
+header.hero p{font-family:'Roboto',sans-serif;color:var(--muted);font-size:clamp(14px,3vw,18px);max-width:90%;margin-bottom:30px;font-weight:400;letter-spacing:0.5px;}
+
+section{padding:80px 15px;max-width:1100px;margin:0 auto;}
+h2.section-title{font-family:'Poppins',sans-serif;font-size:28px;margin-bottom:35px;color:var(--text);text-align:center;font-weight:700;position:relative;}
+h2.section-title::after{content:"";display:block;width:50px;height:3px;background:var(--text);margin:10px auto 0;border-radius:2px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+.card{background:var(--card-bg);border-radius:16px;padding:20px;text-align:center;backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,0.05);transition:.5s;opacity:0;transform:translateY(50px) rotateX(10deg);box-shadow:0 10px 20px var(--shadow);cursor:pointer;}
+.card.show{opacity:1;transform:translateY(0) rotateX(0);}
+.card img{max-width:100%;border-radius:12px;margin-bottom:15px;}
+.card h3{font-family:'Poppins',sans-serif;margin-bottom:8px;font-size:18px;color:var(--text);font-weight:600;}
+.card p{font-family:'Roboto',sans-serif;color:var(--muted);font-size:15px;line-height:1.5;}
+footer{text-align:center;padding:40px 10px;color:var(--muted);border-top:1px solid rgba(0,0,0,0.05);}
+
+/* Modal Styles Improved */
+#logoModal{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  justify-content:center;
+  align-items:center;
+  z-index:200;
+  padding:20px;
+}
+#logoModal .modal-content{
+  background:rgba(255,255,255,0.95);
+  border-radius:20px;
+  padding:30px 25px;
+  max-width:500px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+  backdrop-filter:blur(10px);
+  transform:translateY(-30px) scale(0.9);
+  opacity:0;
+  transition: all 0.4s ease;
+}
+#logoModal.show .modal-content{
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
+#logoModal .modal-content img{
+  max-width:100%;
+  border-radius:16px;
+  margin-bottom:20px;
+  box-shadow:0 8px 15px rgba(0,0,0,0.1);
+}
+#logoModal .modal-content h3{
+  font-family:'Poppins',sans-serif;
+  font-weight:700;
+  margin-bottom:12px;
+  font-size:20px;
+  color:var(--text);
+}
+#logoModal .modal-content p{
+  font-family:'Roboto',sans-serif;
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.5;
+}
+#logoModal #closeModal{
+  position:absolute;
+  top:15px;
+  right:15px;
+  font-size:28px;
+  font-weight:700;
+  width:36px;
+  height:36px;
+  line-height:36px;
+  text-align:center;
+  border-radius:50%;
+  background:rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:.3s;
+}
+#logoModal #closeModal:hover{
+  background:rgba(0,0,0,0.2);
+  color:#000;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Omar Khattab</div>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+  <div class="links">
+    <a href="../index.html">Home</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Logo Systems</h1>
+  <p>Flexible logo families and identity systems.</p>
+</header>
+
+<section id="portfolio">
+  <h2 class="section-title">Our Logos</h2>
+  <div class="grid-3">
+    <!-- Original 6 Logos -->
+    <div class="card" data-title="Arkan" data-desc="Elegant modern logo design for Arkan. Designed in Adobe Illustrator." data-img="../assets/أركان.png">
+      <img src="../assets/أركان.png" alt="أركان"><h3>Arkan</h3><p>Elegant modern logo design for Arkan.</p>
+    </div>
+    <div class="card" data-title="Otar" data-desc="Creative identity system for Otar brand. Designed in Adobe Illustrator." data-img="../assets/أوتار.png">
+      <img src="../assets/أوتار.png" alt="أوتار"><h3>Otar</h3><p>Creative identity system for Otar brand.</p>
+    </div>
+    <div class="card" data-title="Iraq Times Agency" data-desc="Professional visual identity for Red Crescent Iraq. Designed in Photoshop & Illustrator." data-img="../assets/العراق احمر.png">
+      <img src="../assets/العراق احمر.png" alt="Iraq Times Agency"><h3>Iraq Times Agency</h3><p>Professional visual identity for Red Crescent Iraq.</p>
+    </div>
+    <div class="card" data-title="Sawt Al-Shaab" data-desc="Professional logo for Sawt Al-Shaab newspaper." data-img="../assets/صوت الشعب.png">
+      <img src="../assets/صوت الشعب.png" alt="Sawt Al-Shaab"><h3>Sawt Al-Shaab</h3><p>Professional logo for Sawt Al-Shaab newspaper.</p>
+    </div>
+    <div class="card" data-title="Tishreen Newspaper" data-desc="Creative visual identity for Tishreen Newspaper." data-img="../assets/صحيفة تشرين.png">
+      <img src="../assets/صحيفة تشرين.png" alt="Tishreen Newspaper"><h3>Tishreen Newspaper</h3><p>Creative visual identity for Tishreen Newspaper.</p>
+    </div>
+    <div class="card" data-title="Al-Qarar Newspaper" data-desc="Modern logo design for Al-Qarar Newspaper." data-img="../assets/صحيفة القرار.png">
+      <img src="../assets/صحيفة القرار.png" alt="Al-Qarar Newspaper"><h3>Al-Qarar Newspaper</h3><p>Modern logo design for Al-Qarar Newspaper.</p>
+    </div>
+
+    <!-- New 6 Logos -->
+    <div class="card" data-title="ORA" data-desc="Modern logo design for ORA." data-img="../assets/ORA.png">
+      <img src="../assets/ORA.png" alt="ORA"><h3>ORA</h3><p>Modern logo design for ORA.</p>
+    </div>
+    <div class="card" data-title="SwiftGo" data-desc="Creative identity system for SwiftGo." data-img="../assets/SwiftGo.png">
+      <img src="../assets/SwiftGo.png" alt="SwiftGo"><h3>SwiftGo</h3><p>Creative identity system for SwiftGo.</p>
+    </div>
+    <div class="card" data-title="Al-Shaab Newspaper" data-desc="Professional logo for Al-Shaab Newspaper." data-img="../assets/صحيفة الشعب.png">
+      <img src="../assets/صحيفة الشعب.png" alt="Al-Shaab Newspaper"><h3>Al-Shaab Newspaper</h3><p>Professional logo for Al-Shaab Newspaper.</p>
+    </div>
+    <div class="card" data-title="Kora News" data-desc="Modern logo design for Kora News." data-img="../assets/اخبار كورة.png">
+      <img src="../assets/اخبار كورة.png" alt="Kora News"><h3>Kora News</h3><p>Modern logo design for Kora News.</p>
+    </div>
+    <div class="card" data-title="Hemmat Watan" data-desc="Creative logo for Hemmat Watan." data-img="../assets/همـــة وطــن.png">
+      <img src="../assets/همـــة وطــن.png" alt="Hemmat Watan"><h3>Hemmat Watan</h3><p>Creative logo for Hemmat Watan.</p>
+    </div>
+    <div class="card" data-title="Al-Taghyeer Newspaper" data-desc="Professional identity system for Al-Taghyeer Newspaper." data-img="../assets/صحيفة التغيير.png">
+      <img src="../assets/صحيفة التغيير.png" alt="Al-Taghyeer Newspaper"><h3>Al-Taghyeer Newspaper</h3><p>Professional identity system for Al-Taghyeer Newspaper.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="logoModal">
+  <div class="modal-content">
+    <span id="closeModal">&times;</span>
+    <img id="modalImg" src="" alt="">
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<footer>© <span id="year"></span> Omar Khattab</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* Card Animation */
+const cards=document.querySelectorAll('.card');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('show');}
+  })
+},{threshold:0.2});
+cards.forEach(card=>observer.observe(card));
+
+/* Hamburger Toggle */
+const toggle = document.querySelector('.nav-toggle');
+const links = document.querySelector('.links');
+toggle.addEventListener('click', ()=>{links.classList.toggle('active');});
+
+/* Modal Functionality */
+const modal = document.getElementById('logoModal');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const closeModal = document.getElementById('closeModal');
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    modal.style.display = 'flex';
+    setTimeout(()=>{ modal.classList.add('show'); }, 10);
+    modalImg.src = card.dataset.img;
+    modalTitle.textContent = card.dataset.title;
+    modalDesc.textContent = card.dataset.desc;
+  });
+});
+
+function closeModalFunc(){
+  modal.classList.remove('show');
+  setTimeout(()=>{ modal.style.display='none'; }, 400);
+}
+
+closeModal.addEventListener('click', closeModalFunc);
+window.addEventListener('click', (e) => { 
+  if(e.target === modal){ closeModalFunc(); }
+});
+</script>
+
+</body>
+</html>

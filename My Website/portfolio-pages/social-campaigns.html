@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Social Campaigns — Omar Khattab</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;
+  --text:#000;
+  --muted:#333;
+  --card-bg:rgba(0,0,0,0.05);
+  --shadow:rgba(0,0,0,0.1);
+  --primary:#ff5a5f;
+  --accent:#ffb400;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Roboto','Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  position:relative;
+}
+nav{
+  position:fixed;top:0;left:0;width:100%;height:70px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;z-index:100;
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+nav .brand{font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;color:var(--text);}
+nav .links{display:flex;gap:20px;}
+nav .links a{text-decoration:none;color:var(--muted);font-size:15px;position:relative;transition:.3s;font-family:'Roboto',sans-serif;}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--text);transition:.3s;border-radius:2px;}
+nav .links a:hover::after{width:100%;}
+nav .links a:hover{color:var(--text);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.nav-toggle span{width:25px;height:3px;background:var(--text);border-radius:2px;transition:.3s;}
+@media(max-width:768px){
+  nav .links{position:fixed;top:70px;right:-100%;height:calc(100% - 70px);background:rgba(255,255,255,0.95);flex-direction:column;gap:30px;padding:30px;transition:.4s;}
+  nav .links.active{right:0;}
+  .nav-toggle{display:flex;}
+}
+
+header.hero{
+  min-height:40vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;padding:80px 20px 40px;
+}
+header.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(32px,8vw,60px);font-weight:800;color:var(--text);line-height:1.1;margin-bottom:15px;text-transform: uppercase;}
+header.hero p{font-family:'Roboto',sans-serif;color:var(--muted);font-size:clamp(14px,3vw,18px);max-width:90%;margin-bottom:30px;font-weight:400;letter-spacing:0.5px;}
+
+section{padding:80px 15px;max-width:1100px;margin:0 auto;}
+h2.section-title{font-family:'Poppins',sans-serif;font-size:28px;margin-bottom:35px;color:var(--text);text-align:center;font-weight:700;position:relative;}
+h2.section-title::after{content:"";display:block;width:50px;height:3px;background:var(--primary);margin:10px auto 0;border-radius:2px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+.card{background:var(--card-bg);border-radius:16px;padding:20px;text-align:center;backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,0.05);transition:.5s;opacity:0;transform:translateY(50px) rotateX(10deg);box-shadow:0 10px 20px var(--shadow);cursor:pointer;}
+.card.show{opacity:1;transform:translateY(0) rotateX(0);}
+.card img{max-width:100%;border-radius:12px;margin-bottom:15px;transition: transform 0.3s;}
+.card img:hover{transform:scale(1.05);}
+.card h3{font-family:'Poppins',sans-serif;margin-bottom:8px;font-size:18px;color:var(--text);font-weight:600;}
+.card p{font-family:'Roboto',sans-serif;color:var(--muted);font-size:15px;line-height:1.5;}
+footer{text-align:center;padding:40px 10px;color:var(--muted);border-top:1px solid rgba(0,0,0,0.05);}
+
+/* Modal */
+#logoModal{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(8px);
+  justify-content:center;
+  align-items:center;
+  z-index:200;
+  padding:10px;
+}
+#logoModal.show .modal-content{
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
+.modal-content{
+  background:linear-gradient(145deg, #fff, #f5f5f5);
+  border-radius:25px;
+  padding:20px;
+  width:auto;
+  max-width:95%;
+  max-height:90%;
+  overflow-y:auto;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,0.3);
+  backdrop-filter:blur(12px);
+  transform:translateY(-30px) scale(0.9);
+  opacity:0;
+  transition: all 0.4s ease;
+  position:relative;
+  display:inline-block;
+}
+
+.modal-gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+  width:100%;
+}
+.modal-gallery img{
+  max-width:300px;
+  height:auto;
+  border-radius:15px;
+  object-fit:contain;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+  cursor:pointer;
+}
+.modal-gallery img:hover{transform:scale(1.02);}
+@media(max-width:768px){
+  .modal-gallery{flex-direction:column;align-items:center;}
+  .modal-gallery img{max-width:90%;}
+}
+
+#modalTitle{font-family:'Poppins',sans-serif;font-weight:700;margin:15px 0 5px;font-size:clamp(18px,3vw,24px);}
+#modalDesc{font-family:'Roboto',sans-serif;font-size:clamp(14px,2.5vw,16px);color:var(--muted);line-height:1.5;}
+#closeModal{
+  position:absolute;top:15px;right:15px;font-size:28px;font-weight:700;width:40px;height:40px;line-height:40px;text-align:center;border-radius:50%;
+  background:rgba(0,0,0,0.2);
+  color:#000;
+  cursor:pointer;
+  transition:.3s;
+}
+#closeModal:hover{background:rgba(0,0,0,0.4);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Omar Khattab</div>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+  <div class="links">
+    <a href="../index.html">Home</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Social Campaigns</h1>
+  <p>Creative campaigns and social media designs.</p>
+</header>
+
+<section id="portfolio">
+  <h2 class="section-title">Our Campaigns</h2>
+  <div class="grid-3">
+
+    <!-- 1. T2T Campaign -->
+    <div class="card" data-brand="t2t" data-title="T2T Campaign" data-desc="Creative T2T social campaign design." data-images='[{"img":"../assets/T2T - 01.png","title":"T2T - 01","desc":"Creative T2T social campaign design."}]'>
+      <img src="../assets/T2T - 01.png" alt="T2T Campaign">
+      <h3>T2T Campaign</h3>
+      <p>Creative T2T social campaign design.</p>
+    </div>
+
+    <!-- 2. NÜBÜVVET MİRASI Campaign -->
+    <div class="card" data-brand="nubuvvet" data-title="NÜBÜVVET MİRASI Campaign" data-desc="Creative designs for NÜBÜVVET MİRASI." data-images='[{"img":"../assets/NÜBÜVVET MİRASI DERNEĞİ-01.png","title":"NÜBÜVVET MİRASI DERNEĞİ-01","desc":"Creative social campaign design."},{"img":"../assets/NÜBÜVVET MİRASI DERNEĞİ-02.png","title":"NÜBÜVVET MİRASI DERNEĞİ-02","desc":"Creative social campaign design."}]'>
+      <img src="../assets/NÜBÜVVET MİRASI DERNEĞİ-01.png" alt="NÜBÜVVET MİRASI Campaign">
+      <h3>NÜBÜVVET MİRASI Campaign</h3>
+      <p>Creative designs for NÜBÜVVET MİRASI.</p>
+    </div>
+
+    <!-- 3. Coffee Shop Social Campaigns -->
+    <div class="card" data-brand="cup-to-go" data-title="Coffee Shop Social Campaigns" data-desc="Visual designs for Cup To Go campaign." data-images='[{"img":"../assets/Cup To Go - 1.png","title":"Cup To Go - 1","desc":"Creative social media design."},{"img":"../assets/Cup To Go - 2.png","title":"Cup To Go - 2","desc":"Creative social media design."}]'>
+      <img src="../assets/Cup To Go - 2.png" alt="Coffee Shop Social Campaigns">
+      <h3>Coffee Shop Social Campaigns</h3>
+      <p>Visual designs for Cup To Go campaign.</p>
+    </div>
+
+    <!-- 4. Burger Posts -->
+    <div class="card" data-brand="burger" data-title="Burger Posts" data-desc="Creative Burger campaign designs." data-images='[{"img":"../assets/Burger Post 1.png","title":"Burger Post 1","desc":"Creative burger post design."},{"img":"../assets/Burger Post 2.png","title":"Burger Post 2","desc":"Creative burger post design."},{"img":"../assets/Burger Post 3.png","title":"Burger Post 3","desc":"Creative burger post design."}]'>
+      <img src="../assets/Burger Post 1.png" alt="Burger Posts">
+      <h3>Burger Posts</h3>
+      <p>Creative Burger campaign designs.</p>
+    </div>
+
+<!-- 5. Clothes Design -->
+<div class="card" data-brand="clothes" data-title="Clothes Design" data-desc="Creative clothes designs." data-images='[
+  {"img":"../assets/تصميم ملابس.png","title":"تصميم ملابس","desc":"Creative clothes design."},
+  {"img":"../assets/Clothes Design.png","title":"Clothes Design","desc":"Creative clothes design."}
+]'>
+  <img src="../assets/Clothes Design.png" alt="Clothes Design">
+  <h3>Clothes Design</h3>
+  <p>Creative clothes designs.</p>
+</div>
+
+
+
+    <!-- 6. Arkan Post -->
+    <div class="card" data-brand="arkan" data-title="Arkan Post" data-desc="Creative Arkan post design." data-images='[{"img":"../assets/أركان بوست.png","title":"Arkan Post","desc":"Creative Arkan post design."}]'>
+      <img src="../assets/أركان بوست.png" alt="Arkan Post">
+      <h3>Arkan Post</h3>
+      <p>Creative Arkan post design.</p>
+    </div>
+
+<!-- 7. Qaswarah -->
+<div class="card" data-brand="qaswarah" data-title="Qaswarah" data-desc="Creative Qaswarah designs." data-images='[
+  {"img":"../assets/Qaswarah.png","title":"Qaswarah","desc":"Creative Qaswarah design."},
+  {"img":"../assets/Qaswara-1.png","title":"Qaswarah 1","desc":"Creative Qaswarah design."}
+]'>
+  <img src="../assets/Qaswarah.png" alt="Qaswarah">
+  <h3>Qaswarah</h3>
+  <p>Creative Qaswarah designs.</p>
+</div>
+
+
+<!-- 9. Perfume 2 -->
+<div class="card" data-brand="perfume2" data-title="Perfume 2" data-desc="Creative Perfume 2 design." data-images='[
+  {"img":"../assets/Perfume 2.png","title":"Perfume 2","desc":"Creative Perfume 2 design."}
+]'>
+  <img src="../assets/Perfume 2.png" alt="Perfume 2">
+  <h3>Perfume 2</h3>
+  <p>Creative Perfume 2 design.</p>
+</div>
+
+<!-- 10. Perfume -->
+<div class="card" data-brand="perfume" data-title="Perfume" data-desc="Creative Perfume design." data-images='[
+  {"img":"../assets/Perfume.png","title":"Perfume","desc":"Creative Perfume design."}
+]'>
+  <img src="../assets/Perfume.png" alt="Perfume">
+  <h3>Perfume</h3>
+  <p>Creative Perfume design.</p>
+</div>
+
+<!-- 11. Pizza Posts -->
+<div class="card" data-brand="pizza" data-title="Pizza Posts" data-desc="Creative pizza campaign designs." data-images='[
+  {"img":"../assets/Advert Pizza Post.png","title":"Advert Pizza Post","desc":"Creative pizza post design."},
+  {"img":"../assets/بوست اعلان بيتزا.png","title":"بوست اعلان بيتزا","desc":"Creative pizza post design."}
+]'>
+  <img src="../assets/Advert Pizza Post.png" alt="Pizza Posts">
+  <h3>Pizza Posts</h3>
+  <p>Creative pizza campaign designs.</p>
+</div>
+
+<!-- 12. Happy Hijri Post -->
+<div class="card" data-brand="hijri" data-title="Happy Hijri Post" data-desc="Creative Happy Hijri design." data-images='[
+  {"img":"../assets/بوست عام هجري سعيد.png","title":"Happy Hijri Post","desc":"Creative Happy Hijri design."}
+]'>
+  <img src="../assets/بوست عام هجري سعيد.png" alt="Happy Hijri Post">
+  <h3>Happy Hijri Post</h3>
+  <p>Creative Happy Hijri design.</p>
+</div>
+
+<!-- 13. Baby Cart Post -->
+<div class="card" data-brand="babycart" data-title="Baby Cart Post" data-desc="Creative Baby Cart design." data-images='[
+  {"img":"../assets/عربة اطفال.png","title":"Baby Cart Post","desc":"Creative Baby Cart design."}
+]'>
+  <img src="../assets/عربة اطفال.png" alt="Baby Cart Post">
+  <h3>Baby Cart Post</h3>
+  <p>Creative Baby Cart design.</p>
+</div>
+
+
+
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="logoModal">
+  <div class="modal-content">
+    <span id="closeModal">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div id="modalGallery" class="modal-gallery"></div>
+  </div>
+</div>
+
+<footer>© <span id="year"></span> Omar Khattab</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* Card Animation */
+const cards=document.querySelectorAll('.card');
+cards.forEach((card,index)=>{
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        setTimeout(()=>{ entry.target.classList.add('show'); }, index*150);
+      }
+    });
+  },{threshold:0.2});
+  observer.observe(card);
+});
+
+/* Hamburger Toggle */
+const toggle = document.querySelector('.nav-toggle');
+const links = document.querySelector('.links');
+toggle.addEventListener('click', ()=>{links.classList.toggle('active');});
+
+/* Modal Gallery */
+const modal = document.getElementById('logoModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalGallery = document.getElementById('modalGallery');
+const closeModal = document.getElementById('closeModal');
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    modalTitle.textContent = card.dataset.title;
+    modalDesc.textContent = card.dataset.desc;
+
+    const images = JSON.parse(card.dataset.images);
+
+    modalGallery.innerHTML='';
+    images.forEach(imgObj=>{
+      const img = document.createElement('img');
+      img.src = imgObj.img;
+      img.alt = imgObj.title;
+      modalGallery.appendChild(img);
+    });
+
+    modal.style.display='flex';
+    setTimeout(()=>{ modal.classList.add('show'); }, 10);
+  });
+});
+
+closeModal.addEventListener('click', () => {
+  modal.classList.remove('show');
+  setTimeout(()=>{ modal.style.display='none'; modalGallery.innerHTML=''; }, 400);
+});
+
+window.addEventListener('click', (e) => {
+  if(e.target === modal){
+    modal.classList.remove('show');
+    setTimeout(()=>{ modal.style.display='none'; modalGallery.innerHTML=''; }, 400);
+  }
+});
+</script>
+
+</body>
+</html>

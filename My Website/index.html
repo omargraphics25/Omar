@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Omar Khattab — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;
+  --text:#000;
+  --muted:#333;
+  --card-bg:rgba(0,0,0,0.05);
+  --shadow:rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Roboto','Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  position:relative;
+}
+canvas#waveCanvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  touch-action:none;
+}
+
+/* Navbar */
+nav{
+  position:fixed;top:0;left:0;width:100%;height:70px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;z-index:100;
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+nav .brand{font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;color:var(--text);}
+nav .links{display:flex;gap:20px;}
+nav .links a{text-decoration:none;color:var(--muted);font-size:15px;position:relative;transition:.3s;font-family:'Roboto',sans-serif;}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--text);transition:.3s;border-radius:2px;}
+nav .links a:hover::after{width:100%;}
+nav .links a:hover{color:var(--text);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.nav-toggle span{width:25px;height:3px;background:var(--text);border-radius:2px;transition:.3s;}
+@media(max-width:768px){
+  nav .links{position:fixed;top:70px;right:-100%;height:calc(100% - 70px);background:rgba(255,255,255,0.95);flex-direction:column;gap:30px;padding:30px;transition:.4s;}
+  nav .links.active{right:0;}
+  .nav-toggle{display:flex;}
+}
+
+/* Hero */
+header.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;padding:0 20px;
+}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(40px,10vw,80px);font-weight:800;color:var(--text);line-height:1.1;margin-bottom:15px;text-transform: uppercase;}
+.hero p{font-family:'Roboto',sans-serif;color:var(--muted);font-size:clamp(16px,4vw,22px);max-width:90%;margin-bottom:30px;font-weight:400;letter-spacing:0.5px;}
+.hero .cta{padding:12px 30px;font-weight:700;border-radius:40px;background:var(--text);color:var(--bg);text-decoration:none;transition:.4s;box-shadow:0 6px 18px var(--shadow);}
+.hero .cta:hover{transform:scale(1.05);box-shadow:0 10px 25px rgba(0,0,0,0.25);}
+
+/* Socials */
+.socials{margin-top:25px;display:flex;gap:20px}
+.socials a{
+  width:65px;height:65px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card-bg);
+  transition:.4s;
+}
+.socials a:hover{transform:scale(1.15);background:var(--text);}
+/* Bigger, centered SVG icons */
+.socials svg{width:28px;height:28px;display:block;}
+.socials svg text{fill:var(--text);font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;pointer-events:none;transition:.3s;dominant-baseline:middle;}
+.socials a:hover svg text{fill:var(--bg);}
+
+/* Sections */
+section{padding:80px 15px;max-width:1000px;margin:0 auto;}
+h2.section-title{font-family:'Poppins',sans-serif;font-size:26px;margin-bottom:30px;color:var(--text);text-align:center;font-weight:700;position:relative;}
+h2.section-title::after{content:"";display:block;width:40px;height:3px;background:var(--text);margin:8px auto 0;border-radius:2px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{
+  background:var(--card-bg);
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(0,0,0,0.05);
+  transition:.5s;
+  opacity:0;
+  transform:translateY(30px) rotateX(5deg);
+  box-shadow:0 8px 16px var(--shadow);
+}
+.card.show{opacity:1;transform:translateY(0) rotateX(0);}
+.card h3{font-family:'Poppins',sans-serif;margin-bottom:6px;font-size:17px;color:var(--text);font-weight:600;}
+.card p{font-family:'Roboto',sans-serif;color:var(--muted);font-size:14px;line-height:1.4;}
+
+/* Card Hover Effect */
+#services .card{
+  cursor:pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#services .card:hover{
+  transform:scale(1.05);
+  box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Card Links */
+.card-link{text-decoration:none;color:inherit;display:block;}
+.card-link .card{transition:.5s;}
+.card-link:hover .card{transform:translateY(-8px) scale(1.05);}
+
+/* Form */
+form{max-width:90%;margin:0 auto;text-align:left;background:var(--card-bg);padding:30px;border-radius:20px;backdrop-filter:blur(12px);box-shadow:0 8px 25px rgba(0,0,0,0.1);transition:.5s;}
+form input,form textarea{width:100%;padding:12px;margin-bottom:15px;border:1px solid rgba(0,0,0,0.1);border-radius:12px;background:rgba(255,255,255,0.25);color:var(--text);font-size:15px;transition:.3s;font-family:'Roboto',sans-serif;}
+form input:focus,form textarea:focus{outline:none;border-color:var(--text);}
+form button{padding:12px 30px;border:none;border-radius:40px;background:var(--text);color:var(--bg);font-weight:700;cursor:pointer;transition:.4s;box-shadow:0 6px 18px rgba(0,0,0,0.2);font-family:'Poppins',sans-serif;}
+form button:hover{transform:scale(1.05);box-shadow:0 10px 25px rgba(0,0,0,0.3);}
+
+/* Footer */
+footer{text-align:center;padding:40px 10px;color:var(--muted);border-top:1px solid rgba(0,0,0,0.05);}
+</style>
+</head>
+<body>
+
+<canvas id="waveCanvas"></canvas>
+
+<nav>
+  <div class="brand">Omar Khattab</div>
+  <div class="nav-toggle"><span></span><span></span><span></span></div>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Omar Khattab</h1>
+  <p>Freelance Graphic Designer — crafting elegant brands, social campaigns & print visuals.</p>
+  <a href="#contact" class="cta">Hire Me</a>
+  <div class="socials">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/profile.php?id=61577645282920" target="_blank" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+        <title>Facebook</title>
+        <text x="12" y="12" text-anchor="middle">f</text>
+      </svg>
+    </a>
+    <!-- Behance -->
+    <a href="https://www.behance.net/omargraphics25" target="_blank" aria-label="Behance">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+        <title>Behance</title>
+        <text x="12" y="12" text-anchor="middle">Be</text>
+      </svg>
+    </a>
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/omar-khattab-916075383" target="_blank" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+        <title>LinkedIn</title>
+        <text x="12" y="12" text-anchor="middle">in</text>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<section id="portfolio">
+  <h2 class="section-title">Portfolio</h2>
+  <div class="grid-3">
+    <a href="portfolio-pages/logo-systems.html" class="card-link">
+      <div class="card">
+        <h3>Logo Systems</h3>
+        <p>Flexible logo families and identity systems.</p>
+      </div>
+    </a>
+    <a href="portfolio-pages/social-campaigns.html" class="card-link">
+      <div class="card">
+        <h3>Social Campaigns</h3>
+        <p>Consistent design for digital platforms.</p>
+      </div>
+    </a>
+    <a href="portfolio-pages/print-packaging.html" class="card-link">
+      <div class="card">
+        <h3>Print & Packaging</h3>
+        <p>Tactile, thoughtful layouts ready for print.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">Services</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Branding</h3><p>Identity, typography, color systems.</p></div>
+    <div class="card"><h3>Creative Direction</h3><p>Campaign strategy and visuals.</p></div>
+    <div class="card"><h3>Deliverables</h3><p>Social kits, packaging, print layouts.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>© <span id="year"></span> Omar Khattab</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Card Animation */
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){entry.target.classList.add('show');}
+  });
+},{threshold:0.2});
+cards.forEach(card => observer.observe(card));
+
+/* Hamburger Toggle */
+const toggle = document.querySelector('.nav-toggle');
+const links = document.querySelector('.links');
+toggle.addEventListener('click', ()=>{links.classList.toggle('active');});
+
+/* Wave Background - Optimized */
+const canvas = document.getElementById('waveCanvas');
+const ctx = canvas.getContext('2d');
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+
+class Wave{
+  constructor(y, amplitude, wavelength, speed, color, phase){
+    this.y = y;
+    this.amplitude = amplitude;
+    this.wavelength = wavelength;
+    this.speed = speed;
+    this.color = color;
+    this.offset = phase;
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.moveTo(0,h);
+    for(let x=0; x<w; x+=3){
+      ctx.lineTo(x, this.y + Math.sin((x/this.wavelength) + this.offset)*this.amplitude);
+    }
+    ctx.lineTo(w,h);
+    ctx.closePath();
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    this.offset += this.speed;
+  }
+}
+
+const waves = [
+  new Wave(h*0.65, 25, 150, 0.02, 'rgba(0,0,0,0.03)', 0),
+  new Wave(h*0.7, 35, 200, 0.015, 'rgba(0,0,0,0.05)', 1)
+];
+
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  waves.forEach(wave => wave.draw());
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener('resize', ()=>{
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  waves[0].y = h*0.65;
+  waves[1].y = h*0.7;
+});
+</script>
+</body>
+</html>
